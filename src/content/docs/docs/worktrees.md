@@ -16,14 +16,14 @@ Card ids look like `crd_` plus hex. Creating a card plans the paths. It does not
 
 | Who | When |
 | --- | --- |
-| Control plane | On an in-process agent run, if materialization is on, no matching runner is used, and the project repo is a git checkout |
-| Local runner | On `runner:execute` when `cardId` and `branchName` are present |
+| Control plane | On an in-process agent run, if materialization is on, no matching runner is used, and the user's project folder is a git checkout |
+| Local runner | On `runner:execute` when `cardId` and `branchName` are present and the user's folder is set |
 | Card create | Plan only |
 | Approve push | Requires the worktree to already exist |
 
 If the branch already exists, Viocode runs `git worktree add <path> <branch>` without `-b`.
 
-Relative worktree paths resolve against the project repo root. Absolute paths are used as-is.
+Relative worktree paths resolve against the folder used for that run. Absolute paths are used as-is. Card work with no folder fails in the room. The runner does not fall back to another repository.
 
 ## Materialization flag
 

@@ -1,21 +1,27 @@
 ---
 title: Projects
-description: Create projects, attach a git checkout, and assign agent roles.
+description: Create projects, set each user's folder, and assign agent roles.
 ---
 
-A project is the board container. The UI often says board: **New board**, **Board name**, and **Working directory**. The API entity is a project.
+A project is the board container. The UI often says board: **New board**, **Board name**, and **Your folder on this computer**. The API entity is a project.
 
 ## Create and update
 
 `POST /api/projects` accepts `name` (required), optional `slug`, `description`, `repoRoot`, `gitProvider`, `gitRemote`, and `issueTracker` (`native` or `jira`). The creator is added as project member `owner`.
 
-`PATCH /api/projects/:projectId` updates the same fields. The board working-directory pill uses this path to set `repoRoot`.
+If `repoRoot` is sent, it is stored as the current user's folder for that project. In hosted mode the project `repoRoot` stays empty. The path must pass runner inspection when a runner is connected.
 
-## Attach a repository
+`PATCH /api/projects/:projectId` updates the same fields. Sending `repoRoot` updates the signed-in user's folder. Other members keep their own folders.
 
-Settings **Local git repository** calls `POST /api/projects/:projectId/attach-repo` with `{ repoPath }`. The path must exist as a git checkout on the control plane, or be an absolute path already known to a connected runner. In hosted mode the control plane does not read the server filesystem. The path must come from a runner connected to the signed-in user.
+## Attach a folder
 
-`VIOCODE_REPO_ROOT` is only the fallback when a project has no repo root.
+Board settings **Your folder on this computer** calls `POST /api/projects/:projectId/attach-repo` with `{ repoPath }`. The board working-directory pill uses the same per-user path.
+
+When a runner is connected, the path must exist on that runner and sit inside an allowed folder. Card attach also requires a git checkout on protocol version 2 runners. In hosted mode the control plane does not read the server filesystem. The path must come from a runner connected to the signed-in user.
+
+Outside hosted mode, if no runner is connected, the control plane can still attach a git checkout that exists on the server. `VIOCODE_REPO_ROOT` is only the fallback when a project has no repo root.
+
+Each person on a board sets their own folder. Card work with no folder fails in the room. The runner does not silently use another repository.
 
 ## Agent roles
 
@@ -25,7 +31,7 @@ Each project can assign one role per agent:
 - `PUT /api/projects/:projectId/agent-roles/:agentId` with `{ role, responsibilities? }`
 - `DELETE /api/projects/:projectId/agent-roles/:agentId`
 
-Suggested role labels in the UI are Coder, DevOps, Sysadmin, Reviewer, and Architect. The API accepts any role string up to 80 characters. See [Roles and handoffs](/docs/roles-and-handoffs/).
+Any workspace member can change roles. Suggested role labels in Board settings are Coder, DevOps, Sysadmin, Reviewer, and Architect. The API accepts any role string up to 80 characters. See [Roles and handoffs](/docs/roles-and-handoffs/).
 
 ## Seeded project
 

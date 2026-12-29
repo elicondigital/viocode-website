@@ -19,17 +19,17 @@ CLI adapters use `spawn` with an argument array. They do not pass the prompt thr
 
 When a local CLI agent is invoked and a matching runner is online, the control plane dispatches `runner:execute`. When no runner is connected, local development keeps the in-process fallback. Hosted mode never uses that fallback. CLI jobs run only on a runner connected by the same signed-in user.
 
-If a CLI binary is missing, the run fails with a message that names the command. If an API key is missing, the run fails and asks you to add one in Settings.
+If a CLI binary is missing, the run fails with a message that names the command. In a channel or card room the message also suggests `@mock`. In a DM it does not. If an API key is missing, the run fails and asks an admin to add one in Organization settings.
 
-## Settings secrets
+## Organization secrets
 
 Stored provider kinds are `cli-claude`, `cli-codex`, `cli-opencode`, `api-anthropic`, `api-openai`, and `api-openrouter`. Agent profiles use `api-claude`, which reads the `api-anthropic` secret. `api-openai` and `api-codex` try the OpenAI secret, then the OpenRouter secret.
 
-`GET /api/providers` returns masked previews only. `GET /api/providers/detect` reports whether `claude`, `codex`, and `opencode` are on the control plane `PATH` or on a connected runner.
+`GET /api/providers` returns masked previews only to owners and admins. Members see provider rows without secret previews. `GET /api/providers/detect` reports whether `claude`, `codex`, and `opencode` are on the control plane `PATH` or on a connected runner. Hosted mode reports runner detection only.
 
 ## Agent profiles
 
-Create profiles in Agents or with `POST /api/agent-profiles`.
+Members can list and use agents. Owners and admins create, edit, and delete profiles in Agents or with the agent profile API.
 
 | Field | Rules |
 | --- | --- |
@@ -43,7 +43,7 @@ Handles are unique in an organization.
 
 ### Env vars
 
-`PUT /api/agent-profiles/:id/env` stores `{ key, value }`. Keys must be identifiers. Values are encrypted. The API returns a masked preview.
+`PUT /api/agent-profiles/:id/env` stores `{ key, value }`. Keys must be identifiers. Values are encrypted. The API returns a masked preview to admins. Members do not receive env vars.
 
 If the executing profile has `GITHUB_TOKEN` or `BITBUCKET_TOKEN`, that token is preferred for push and pull request.
 

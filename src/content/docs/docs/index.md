@@ -16,13 +16,13 @@ You can run everything on one computer with `npm run dev`. When a runner is conn
 
 ## What you get
 
-- Multiplayer rooms: channels, direct messages, and card rooms on one message timeline
+- Multiplayer rooms: channels and card rooms on a project, plus private one-to-one direct messages
 - Native Kanban, where each card is a room with a planned branch `viocode/card-<id>`
 - Review-first diffs beside the conversation, with inline comments
 - `guardrails.yaml` path rules, budgets, and approval-gated push and pull requests
 - Layered memory, with Qdrant when configured
 - GitHub, Bitbucket Cloud, Bitbucket Server, and optional Jira sync
-- A permanent local runner install via a curl command from Settings
+- A permanent local runner install via a curl command from Personal settings. One runner can serve many projects.
 
 ## Requirements
 
@@ -37,6 +37,7 @@ You can run everything on one computer with `npm run dev`. When a runner is conn
 - [Quick start](/docs/quick-start/)
 - [Self-hosting](/docs/self-hosting/)
 - [Hosted deployment](/docs/hosted/)
+- [Settings](/docs/settings/)
 - [Architecture](/docs/architecture/)
 
 The source is MIT licensed. The project site is maintained with [Elicon](https://elicon.io).

@@ -1,15 +1,15 @@
 ---
 title: GitHub, Bitbucket, and Jira
-description: Per-project Git providers, pull requests, and optional Jira sync.
+description: Per-board Git providers, pull requests, and optional Jira sync.
 ---
 
-Prefer per-project settings in the UI. Environment variables are fallbacks when hosted mode is off. Hosted mode ignores `GITHUB_*`, `BITBUCKET_*`, and `JIRA_*` and requires each workspace to store its own keys. Outbound integration URLs in hosted mode must be https and must not resolve to private or local addresses. See [Configuration](/docs/configuration/).
+Prefer per-board settings in Board settings. Any workspace member can change Git and Jira settings. Environment variables are fallbacks when hosted mode is off. Hosted mode ignores `GITHUB_*`, `BITBUCKET_*`, and `JIRA_*` and requires each workspace to store its own keys. Outbound integration URLs in hosted mode must be https and must not resolve to private or local addresses. See [Configuration](/docs/configuration/).
 
 ## Git providers
 
 Supported ids: `github`, `bitbucket-cloud`, `bitbucket-server`.
 
-Settings **GitHub and Bitbucket** stores provider, base URL, owner or workspace, repo slug, default base branch, optional Bitbucket username, and an encrypted token. `GET` returns a masked token.
+Board settings **GitHub and Bitbucket** stores provider, base URL, owner or workspace, repo slug, default base branch, optional Bitbucket username, and an encrypted token. `GET` returns a masked token.
 
 Token preference for push and pull request:
 

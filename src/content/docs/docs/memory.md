@@ -13,7 +13,9 @@ description: Consciousness, lookup memory, Collective Consciousness, embeddings,
 
 Consciousness text is placed in instructions. Lookup and collective texts are passed as the memories list.
 
-The Agents view has a Memory tab for consciousness and lookup memories. Collective Consciousness is opened from the board footer, not the main sidebar.
+The Agents view has a Memory tab for consciousness and lookup memories. Collective Consciousness is opened from the board footer, not the main sidebar. Members can read memories. Owners and admins add, edit, and delete them.
+
+Agent runs in a DM skip memory directive writes and the automatic lookup memory. Memories whose source room is a DM are hidden from list and search APIs. Existing memories that did not come from a DM can still be read as context.
 
 ## Embeddings
 
@@ -42,6 +44,6 @@ When `QDRANT_URL` is empty, search is in-database cosine only. That is the `npm 
 
 ## Automatic lookup memory
 
-After a profiled agent run with a non-empty display body, Viocode stores a lookup memory: `Run <id>: <first 500 characters of the reply>`, tagged `run`.
+After a profiled agent run with a non-empty display body, Viocode stores a lookup memory: `Run <id>: <first 500 characters of the reply>`, tagged `run`. That write is skipped in DMs.
 
 Agents can also write memories with directives. See [Agent directives](/docs/directives/).

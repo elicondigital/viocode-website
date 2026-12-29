@@ -85,6 +85,7 @@ export default defineConfig({
             { label: "Configuration", slug: "docs/configuration" },
             { label: "Auth", slug: "docs/auth" },
             { label: "Workspaces and organizations", slug: "docs/workspaces" },
+            { label: "Settings", slug: "docs/settings" },
           ],
         },
         {

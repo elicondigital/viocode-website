@@ -16,7 +16,7 @@ New projects get four columns:
 
 ## Custom workflows
 
-Open **Workflow** on the board to:
+Open **Workflow** on the board, or the Workflow section in Board settings, to:
 
 - Rename labels (keys stay read-only)
 - Move a column left or right

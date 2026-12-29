@@ -3,7 +3,7 @@ title: Agent directives
 description: Memory and card directives that agents can emit, and how Viocode applies them.
 ---
 
-Agents receive instructions for memory and card directives on every profiled run. Directives are stripped from the chat body and replaced with badges.
+Agents receive instructions for memory and card directives on profiled runs in channels and card rooms. Directives are stripped from the chat body and replaced with badges. DMs do not apply memory or card directives.
 
 ## Memory directives
 
