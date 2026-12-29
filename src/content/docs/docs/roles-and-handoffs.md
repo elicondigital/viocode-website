@@ -5,7 +5,7 @@ description: Project agent roles, roster injection, and agent-to-agent mentions.
 
 ## Roles
 
-Assign a role on Agents for the current project, or with `PUT /api/projects/:projectId/agent-roles/:agentId`.
+Assign a role in Board settings, or with `PUT /api/projects/:projectId/agent-roles/:agentId`. Any workspace member can change roles. Agents still shows the current board role.
 
 Suggested labels: Coder, DevOps, Sysadmin, Reviewer, Architect. Responsibilities are optional, up to 2,000 characters. One role is stored per project and agent.
 
@@ -32,3 +32,5 @@ After a successful agent reply, Viocode looks for mentions of other profile hand
 - Handoff detection uses profile handles. Built-in aliases such as `@claude` still work for human mentions through the normal mention router.
 
 History neutralization prevents older messages from starting a new handoff.
+
+Handoffs stay off in direct messages. An agent DM replies only as that agent. A teammate DM does not start agent runs.

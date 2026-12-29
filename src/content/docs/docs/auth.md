@@ -35,7 +35,7 @@ If `VIOCODE_ALLOW_SIGNUP=0`, `POST /api/auth/register` returns `403` with `signu
 
 `POST /api/auth/tokens` mints a Bearer session scoped to the current organization. Runners must use a session of kind `bearer`. A browser cookie is not accepted on `/ws/runner`.
 
-Settings shows a copyable install command that includes the token when one is available. In required mode, generate a token from Settings or `/api/auth/tokens`.
+Personal settings shows a copyable install command that includes the token when one is available. In required mode, generate a token from Personal settings or `/api/auth/tokens`.
 
 The optional `label` field on token creation is accepted by the schema and ignored by storage.
 
@@ -47,7 +47,7 @@ Hosted mode rate-limits register, login, and invite joins. See [Hosted deploymen
 
 ## Account roles
 
-User accounts have role `owner` or `member`. The first registered non-local user is `owner`. This account role is separate from organization membership roles.
+User accounts have role `owner` or `member`. The first registered non-local user is `owner`. This account role is separate from organization membership roles. Organization owners and admins manage members, providers, and agents. See [Settings](/docs/settings/).
 
 ## CORS
 

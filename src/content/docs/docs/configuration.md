@@ -38,7 +38,7 @@ Hosted mode is off unless `VIOCODE_HOSTED` is `1`, `true`, `yes`, or `on`. See [
 
 ## Embeddings
 
-The live embedding provider is chosen at process start from environment variables. `PATCH /api/settings` can store embedding fields, but the running `MemoryStore` does not reload them from Settings.
+The live embedding provider is chosen at process start from environment variables. Admins can store embedding fields with `PATCH /api/settings` from Organization settings, but the running `MemoryStore` does not reload them.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ Hash embeddings are 64 dimensions. OpenAI embeddings are 1536. Ollama embeddings
 
 ## Git provider fallbacks
 
-Per-project Git settings in the UI take priority. Environment fallbacks apply only when the project `gitProvider` matches, and only when hosted mode is off.
+Per-board Git settings in Board settings take priority. Environment fallbacks apply only when the project `gitProvider` matches, and only when hosted mode is off.
 
 | Variable | Purpose |
 | --- | --- |
@@ -71,7 +71,7 @@ Per-project Git settings in the UI take priority. Environment fallbacks apply on
 
 ## Jira fallbacks
 
-Used when a project tracker is `jira`, the stored project config is incomplete, and hosted mode is off.
+Used when a project tracker is `jira`, the stored Board settings config is incomplete, and hosted mode is off.
 
 | Variable | Purpose |
 | --- | --- |

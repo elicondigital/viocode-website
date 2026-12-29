@@ -88,15 +88,16 @@ const description =
         <section class="section wrap">
           <h2>Humans and specialized agents share the same rooms</h2>
           <p class="sub">
-            A room is a channel, a direct message, or a Kanban card. Mentions start agents. The
-            conversation, the worktree, and the review stay together.
+            A room is a channel, a private direct message, or a Kanban card. Mentions start agents in
+            channels and cards. An agent DM sends every message to that agent. The conversation, the
+            worktree, and the review stay together.
           </p>
           <div class="grid">
             <article class="card">
               <h3>Multiplayer rooms</h3>
               <p>
-                Channels, DMs, and card rooms share one timeline. People and several specialized agents
-                can work in the same thread, with reactions, saved messages, and media.
+                Channels and card rooms share a project timeline. Direct messages are private one-to-one
+                conversations with an agent or teammate. Reactions, saved messages, and media work in all three.
               </p>
             </article>
             <article class="card">
@@ -123,8 +124,8 @@ const description =
             <article class="card">
               <h3>Local CLI runner</h3>
               <p>
-                The web UI talks to a lightweight runner on your machine. You keep your own Claude Code,
-                Codex, and OpenCode subscriptions.
+                The web UI talks to a lightweight runner on your machine. One runner can serve many
+                projects. You keep your own Claude Code, Codex, and OpenCode subscriptions.
               </p>
             </article>
             <article class="card">

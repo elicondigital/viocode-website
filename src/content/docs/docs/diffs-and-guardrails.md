@@ -8,7 +8,7 @@ description: Review sources, inline comments, guardrails.yaml, and approval-gate
 `GET /api/cards/:id/review` prefers:
 
 1. Local worktree diff, `source: "worktree"`
-2. Connected runner diff, still reported as `source: "worktree"`
+2. Connected runner diff for the current user's folder, still reported as `source: "worktree"`
 3. Configured Git provider, if credentials exist and the card has a pull request number
 4. Local preview, `source: "preview"`
 

@@ -42,9 +42,26 @@ SQLite                 or Postgres + Qdrant
 1. Browser calls `/api/*` with a cookie or Bearer token.
 2. In required mode, missing auth returns 401.
 3. Tenant middleware resolves the organization from `x-viocode-org`, the active organization, or the personal workspace.
-4. Posting a room message stores the message, publishes it on `/ws`, and starts agent runs for resolved mentions.
-5. Agent output streams as `agent` frames, then a final `message`.
-6. Card worktrees produce the review diff. Guardrails may create an approval request.
+4. Posting a room message stores the message and publishes it on `/ws`.
+5. In a channel or card room, resolved `@mentions` start agent runs. In an agent DM, every human message starts that agent. A teammate DM starts no agent.
+6. Agent output streams as `agent` frames, then a final `message`.
+7. Card worktrees produce the review diff. Guardrails may create an approval request.
+
+## Rooms and DMs
+
+`rooms.kind` is `card`, `channel`, or `dm`. Cards and channels belong to a project. A DM belongs to an organization, has no `project_id`, and is visible only to its participants. Agent DMs store the human user and the agent. Teammate DMs store the two user ids. Picking someone you already have a DM with reopens that room.
+
+DM privacy is enforced on the server for room reads, message fetch and send, reactions, threads, saved messages, uploads, active runs, search lists, and WebSocket subscribe. Non-participants, including organization admins, get no DM content.
+
+Memory writes, card actions, automatic run memories, and handoffs stay off in DMs.
+
+## Runner folders
+
+Each user stores a local folder for a project in `user_project_paths`, and an optional room folder in `user_room_paths`. The runner enforces a local allowlist and never falls back to another repository or to the home directory. A job with no folder uses a scratch directory under the runner data dir. Card work with no folder fails in the room.
+
+Protocol version 2 runners report `allowedFolders`. Older runners that still pin one repository are used only when the configured folder matches a reported repo.
+
+Hosted mode still runs CLI jobs only on the requesting user's runner. Outside hosted mode, the organization can use any connected runner.
 
 ## Storage
 
@@ -52,11 +69,15 @@ SQLite is the default. Postgres uses the same table names. Migrations run when t
 
 Hosted mode is opt-in with `VIOCODE_HOSTED=1`. It requires login, dispatches CLI jobs only to the signed-in user's runner, and does not execute git or CLIs on the control plane. See [Hosted deployment](/docs/hosted/).
 
-Main tables include organizations, members, projects, board columns, cards, rooms, messages, reactions, saved messages, attachments, agents, env vars, memories, provider configs, users, sessions, Git and Jira configs, review comments, approval requests, agent runs, and guardrail events.
+Main tables include organizations, members, projects, board columns, cards, rooms, messages, reactions, saved messages, attachments, agents, env vars, memories, provider configs, users, sessions, Git and Jira configs, review comments, approval requests, agent runs, guardrail events, `user_project_paths`, and `user_room_paths`.
+
+Rooms store `organization_id`. DM rooms also store `dm_user_id`, `dm_peer_kind`, `dm_peer_id`, and a unique `dm_pair_key`. `project_id` is nullable so a DM can exist without a board.
+
+Migration `007_user_local_paths` copies existing project and room paths onto the project owner. Migration `008_private_dms` converts a legacy DM only when participants are reliable. Otherwise the room stays a channel and keeps its messages. Migration `009_org_admins` promotes an owner when an organization has none.
 
 ## Web UI
 
-The web client is a single-page app. Views are in-memory selections, not URL routes. Settings copy notes that the UI works in mobile browsers.
+The web client is a single-page app. Views are in-memory selections, not URL routes. Settings is split into personal, organization, and board areas. See [Settings](/docs/settings/).
 
 ## Health version
 

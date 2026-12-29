@@ -1,25 +1,59 @@
 ---
 title: Rooms and chat
-description: Channels, DMs, card rooms, threads, reactions, saved messages, media, mentions, and agent history.
+description: Channels, private DMs, card rooms, threads, reactions, saved messages, media, mentions, and agent history.
 ---
 
 ## Room kinds
 
-Create rooms from the Rooms view or the sidebar:
+| Kind | How it is created | Tied to a board |
+| --- | --- | --- |
+| Channel | Rooms view or the sidebar. Title, optional folder on this computer. | Yes |
+| Direct message | Direct Messages picker. One agent or one teammate. | No |
+| Card room | Creating a card | Yes |
 
-- **Channel**: title and optional working directory
-- **Direct message**: title and optional working directory
-- **Card room**: creates a card on the current board
+The Rooms list can filter All, Channels, Card rooms, and Direct messages. The sidebar shows the 6 most recent card rooms. Direct messages stay in the sidebar when you switch projects, and they work when no project exists.
 
-The Rooms list can filter All, Channels, Card rooms, and Direct messages. The sidebar shows the 6 most recent card rooms.
+Channel rooms can set a working directory, be deleted, or be promoted with **Turn into card**. Promotion keeps the timeline. Promoting a room that is already a card returns `409`. Direct messages cannot be turned into cards. A DM title cannot be renamed. The UI shows the other participant's name and avatar.
 
-Channel and DM rooms can set a working directory, be deleted, or be promoted with **Turn into card**. Promotion keeps the timeline. Promoting a room that is already a card returns `409`.
+Each user stores their own room folder. Teammate DMs do not show a folder field. Agent DMs can set **Your folder on this computer**. With no folder, an agent DM job uses the runner scratch directory.
+
+## Direct messages
+
+A DM is a private one-to-one conversation between the current user and one agent or one teammate in the same organization.
+
+Creating a DM opens a picker of agents and teammates. Picking someone you already have a DM with reopens it. You cannot start a DM with yourself.
+
+In an agent DM, every user message goes to that agent with no `@mention`. Earlier-history context is kept. Mentions of other agents are ignored. Agent replies do not start handoff loops. Teammate DMs never run an agent.
+
+The composer placeholder is `Message <name>` in a DM, and `Message the room, or @mention an agent...` in a channel or card room.
+
+### Privacy
+
+The server enforces DM privacy for room lists, message fetch and send, threads, reactions, saved messages, uploads, active runs, search lists, and WebSocket subscribe. Non-participants, including organization admins, get no DM content. A missing or inaccessible room returns `Room not found`.
+
+### What stays off in a DM
+
+`[[MEMORY:...]]` and `[[CARD:...]]` actions, automatic run memories, and agent handoffs are disabled in DMs. Private conversation text does not land in shared organization or project memory, or on a board. Existing non-DM memories can still be read as context. Memories whose source room is a DM are hidden from memory list and search APIs.
+
+If a CLI is missing in a DM, the failure does not suggest `@mock`.
+
+Hosted mode still runs DM jobs only on the requesting user's runner. Guardrails and budgets still apply when a DM has no project.
+
+### Legacy DMs
+
+Migration `008_private_dms` keeps every message. A legacy DM converts only when participants are reliable:
+
+- The title matches one agent or teammate by handle or name
+- For an agent DM, one human author identifies the owner, or the room has no human authors and the organization has one member
+- For a teammate DM, exactly two human authors identify the pair, and one of them is the titled teammate
+
+Otherwise the room stays in its project as a normal channel.
 
 ## Messages
 
 Post with `POST /api/rooms/:roomId/messages`. A message needs a body, attachments, or both. Body max is 8,000 characters. A message can include up to 12 attachment ids.
 
-The composer placeholder is `Message the room, or @mention an agent...`. Enter sends. Shift+Enter inserts a newline. Markdown is rendered with GitHub-style formatting, sanitized HTML, and highlighted code.
+Enter sends. Shift+Enter inserts a newline. Markdown is rendered with GitHub-style formatting, sanitized HTML, and highlighted code.
 
 Live updates arrive on `GET /ws?roomId=`. Posting stays on HTTP.
 
@@ -33,7 +67,7 @@ The picker offers 👍 🚀 ❤️ 👀 🎉 🔥 ✅ 😂. `POST /api/messages/
 
 ## Saved messages
 
-**Save** stores a message for the current user in the active organization. The Saved view lists saved messages with **Jump to room** and **Unsave**.
+**Save** stores a message for the current user in the active organization. The Saved view lists saved messages with **Jump to room** and **Unsave**. Saved DM messages are visible only to participants.
 
 ## Media
 
@@ -47,7 +81,7 @@ The composer supports the file picker, drag and drop, and paste. Images open in 
 
 ## Mentions that start agents
 
-`parseMentions` finds `@handles` that are not part of an email address. A handle starts with a letter and may include letters, digits, `_`, `-`, and dotted suffixes.
+In a channel or card room, `parseMentions` finds `@handles` that are not part of an email address. A handle starts with a letter and may include letters, digits, `_`, `-`, and dotted suffixes.
 
 Resolution order:
 
@@ -64,7 +98,7 @@ Resolution order:
 | `@api-codex`, `@api-openai` | OpenAI-compatible API adapters |
 | `@opencode`, `@cli-opencode` | `cli-opencode` |
 
-The composer **@mention** button inserts `@`. There is no agent autocomplete list.
+The composer **@mention** button inserts `@`. There is no agent autocomplete list. Agent DMs hide the mention button.
 
 If a mentioned CLI is missing, the room gets a failure message. Viocode does not substitute the mock agent.
 

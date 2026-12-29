@@ -34,15 +34,15 @@ Set `VIOCODE_AUTH_MODE=required`. Register the first account. That first non-loc
 
 ## Secrets
 
-Set `VIOCODE_SECRET_KEY` before storing provider API keys, project Git tokens, Jira tokens, or per-agent env vars. Values are encrypted with AES-256-GCM. If the key is unset and hosted mode is off, Viocode uses a development fallback and Settings shows a warning. Hosted mode refuses to start without a generated key of at least 32 characters.
+Set `VIOCODE_SECRET_KEY` before storing provider API keys, project Git tokens, Jira tokens, or per-agent env vars. Values are encrypted with AES-256-GCM. If the key is unset and hosted mode is off, Viocode uses a development fallback and Organization settings shows a warning to admins. Hosted mode refuses to start without a generated key of at least 32 characters.
 
 ## Git checkout
 
-Attach a repository per project in Settings or on the board. `VIOCODE_REPO_ROOT` is the fallback checkout used when a project has no `repoRoot`. If that variable is empty, the server walks parent directories looking for `guardrails.example.yaml`.
+Each user sets their own folder per project in Board settings or on the board. `VIOCODE_REPO_ROOT` is the fallback checkout used when a project has no `repoRoot`. If that variable is empty, the server walks parent directories looking for `guardrails.example.yaml`.
 
 The published Docker image includes Git. Worktree materialization is off in both Compose files. Use a local runner for agent edits.
 
-In hosted mode the control plane never reads the server filesystem. A project repository path must come from a runner connected to the signed-in user.
+In hosted mode the control plane never reads the server filesystem. A project folder must come from a runner connected to the signed-in user. The runner only uses folders that user allowed locally.
 
 ## Runner downloads
 

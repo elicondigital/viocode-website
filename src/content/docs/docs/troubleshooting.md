@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Common local, auth, runner, CLI, memory, and Git problems.
+description: Common local, auth, runner, CLI, memory, Git, DM, and settings problems.
 ---
 
 ## The UI asks me to sign in
@@ -13,15 +13,31 @@ Viocode requires Node.js 22 or newer. Check with `node -v`.
 
 ## An agent says the CLI is not on PATH
 
-Install Claude Code, Codex, or OpenCode on the machine that runs the agent. If you use a runner, install the CLI on the runner machine, not only on the control plane. The background runner service extends `PATH`, but the binary still has to exist. Mention `@mock` only if you want the mock adapter.
+Install Claude Code, Codex, or OpenCode on the machine that runs the agent. If you use a runner, install the CLI on the runner machine, not only on the control plane. The background runner service extends `PATH`, but the binary still has to exist. Mention `@mock` only in a channel or card room if you want the mock adapter. A DM does not suggest `@mock`.
 
 ## The runner stays offline
 
-- Confirm the control plane URL in the install command.
-- In required auth mode, use a fresh Bearer token from Settings.
+- Confirm the control plane URL in the install command from Personal settings.
+- In required auth mode, use a fresh Bearer token from Personal settings.
 - Check logs: macOS `~/Library/Logs/viocode-runner/runner.log`, Linux `~/.local/state/viocode-runner/runner.log`.
 - A rejected token stops reconnecting. Generate a new install command and re-run it.
 - Linux user services need a systemd user session. On a headless host, enable lingering for that user if the service does not start at boot.
+
+## The runner is outdated or still pins one repository
+
+Older installs used `--repo`. Rerun the install command from Personal settings so the runner writes an allowlist and `~/.local/bin/viocode-runner`. Until that reinstall, Viocode uses that runner only when the configured folder matches the repository it still reports.
+
+## A card says it needs a folder on your computer
+
+Open Board settings and set **Your folder on this computer**. Each person sets their own folder. The runner does not fall back to another repository or to the home directory. If the folder is outside the allowlist, add it with `~/.local/bin/viocode-runner allow /path/to/folder`. The folder must already exist.
+
+## An agent DM ran with no project folder
+
+That is expected. With no DM folder, the job uses the runner scratch directory. Card work still requires a folder.
+
+## A DM is missing or returns Room not found
+
+Direct messages are private to the two participants. Organization admins cannot open someone else's DM. Use the Direct Messages picker to open or reopen a conversation with an agent or teammate.
 
 ## Install script cannot download the bundle
 
@@ -29,7 +45,7 @@ Install Claude Code, Codex, or OpenCode on the machine that runs the agent. If y
 
 ## Docker starts, but agents cannot edit files
 
-Compose sets `VIOCODE_MATERIALIZE_WORKTREES=0`. Install a runner on the host and attach the repository path that exists on that host.
+Compose sets `VIOCODE_MATERIALIZE_WORKTREES=0`. Install a runner on the host, allow the folder, and set your project folder in Board settings to a path that exists on that host.
 
 ## Hosted mode says no runner is connected
 
@@ -49,18 +65,22 @@ Run `sh ~/.local/share/viocode-runner/uninstall.sh`. The installer leaves that s
 
 ## Review panel shows a preview diff
 
-Viocode falls back to a preview when there is no worktree diff, no runner diff, and no usable Git provider pull request. Run an agent on the card after attaching a git checkout, or connect a runner that has the repo.
+Viocode falls back to a preview when there is no worktree diff, no runner diff, and no usable Git provider pull request. Run an agent on the card after setting your folder to a git checkout, or connect a runner that has the repo.
 
 ## Push approval fails
 
 - The worktree must exist.
-- A Git provider and token must be configured on the project, agent, or environment.
+- A Git provider and token must be configured on the board, agent, or environment.
 - The token needs permission to push the branch and open a pull request.
 - Guardrails must currently require approval for push or open pull request, otherwise approve returns `approval_required`.
 
-## Secrets warning in Settings
+## Secrets warning in Organization settings
 
-Set `VIOCODE_SECRET_KEY` and restart. Re-save secrets after changing the key. Old ciphertext cannot be decrypted with a new key.
+Set `VIOCODE_SECRET_KEY` and restart. Re-save secrets after changing the key. Old ciphertext cannot be decrypted with a new key. Members do not see this warning.
+
+## Organization settings is missing
+
+Organization settings is admin only. Members still have Personal settings and Board settings. Ask an owner or admin to change providers, agents, or members.
 
 ## Memory search feels weak
 
@@ -68,7 +88,7 @@ Default embeddings are a local hash vector. Set `VIOCODE_EMBEDDING_PROVIDER` to 
 
 ## Jira sync does nothing
 
-Enable Jira on the project, save base URL, credentials, and project key, then use **Sync Now**. Background sync runs only when `syncIntervalSeconds` is greater than 0.
+Enable Jira in Board settings, save base URL, credentials, and project key, then use **Sync Now**. Background sync runs only when `syncIntervalSeconds` is greater than 0.
 
 ## Health check
 
