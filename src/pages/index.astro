@@ -1,0 +1,211 @@
+---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/landing.css";
+
+const title = "Viocode: open-source Agentic Development Environment";
+const description =
+  "Viocode is an open-source Agentic Development Environment for orchestrating AI coding agents like Claude Code, Codex, and OpenCode across your repositories.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://viocode.elicon.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Viocode" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://viocode.elicon.io/" />
+    <meta property="og:image" content="https://viocode.elicon.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://viocode.elicon.io/og.png" />
+    <meta name="theme-color" content="#0e1114" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="page">
+      <header class="header">
+        <div class="wrap header-inner">
+          <a class="brand" href="/">
+            <span class="diamond" aria-hidden="true"></span>
+            Viocode
+          </a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+          <nav class="nav" id="site-nav" aria-label="Primary">
+            <a href="/docs/">Docs</a>
+            <a href="/docs/quick-start/">Quick start</a>
+            <a href="https://github.com/elicondigital/viocode">GitHub</a>
+            <a class="btn btn-primary" href="/docs/quick-start/">Get started</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="content">
+        <section class="hero wrap">
+          <p class="kicker"><span class="diamond" aria-hidden="true"></span> Open source, MIT licensed</p>
+          <h1>Orchestrate coding agents across your repositories.</h1>
+          <p class="lead">
+            Viocode is an open-source Agentic Development Environment for orchestrating AI coding agents
+            like Claude Code, Codex, and OpenCode across your repositories. Teams collaborate with
+            specialized agents in multiplayer rooms and Kanban boards, backed by isolated git worktrees,
+            review-first diffs, persistent memory, and a lightweight local CLI runner.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/docs/quick-start/">Quick start</a>
+            <a class="btn" href="/docs/">Read the docs</a>
+            <a class="btn" href="https://github.com/elicondigital/viocode">View on GitHub</a>
+          </div>
+          <figure class="hero-frame">
+            <img
+              src="/images/board-hero.webp"
+              srcset="/images/board-hero-sm.webp 960w, /images/board-hero.webp 1920w"
+              sizes="(max-width: 960px) 100vw, 1120px"
+              width="1920"
+              height="1200"
+              alt="Viocode Kanban board with card rooms, live agent activity, and guardrail status"
+            />
+          </figure>
+        </section>
+
+        <section class="section wrap">
+          <h2>Humans and specialized agents share the same rooms</h2>
+          <p class="sub">
+            A room is a channel, a direct message, or a Kanban card. Mentions start agents. The
+            conversation, the worktree, and the review stay together.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Multiplayer rooms</h3>
+              <p>
+                Channels, DMs, and card rooms share one timeline. People and several specialized agents
+                can work in the same thread, with reactions, saved messages, and media.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Native Kanban</h3>
+              <p>
+                Each card is a room with its own git worktree and a review-first diff. Spec, plan, and
+                status live on the board. Jira sync is optional.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Guardrails</h3>
+              <p>
+                <code>guardrails.yaml</code> sets path rules, budgets, and approval gates. Push and
+                opening a pull request wait for a person by default.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Persistent memory</h3>
+              <p>
+                Agents keep layered memory: consciousness facts, lookup memories, and Collective
+                Consciousness shared across the workspace.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Local CLI runner</h3>
+              <p>
+                The web UI talks to a lightweight runner on your machine. You keep your own Claude Code,
+                Codex, and OpenCode subscriptions.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Review-first diffs</h3>
+              <p>
+                The card view shows the real worktree diff beside the chat. Leave inline comments, then
+                approve or reject the push and pull request.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section wrap split">
+          <div>
+            <h2>A card room is the unit of work</h2>
+            <p>
+              Open a card to see the conversation on the left and the worktree diff on the right.
+              Agents run in an isolated branch named <code>viocode/card-&lt;id&gt;</code>. When
+              guardrails hold push and pull request, the Review panel waits for
+              <strong>Approve Push &amp; Open PR</strong> or <strong>Reject</strong>.
+            </p>
+            <p>
+              <a href="/docs/rooms-and-chat/">Rooms and chat</a>
+              ·
+              <a href="/docs/diffs-and-guardrails/">Diffs and guardrails</a>
+            </p>
+          </div>
+          <figure class="shot">
+            <img
+              src="/images/room-hero.webp"
+              srcset="/images/room-hero-sm.webp 960w, /images/room-hero.webp 1920w"
+              sizes="(max-width: 900px) 100vw, 540px"
+              width="1920"
+              height="1200"
+              alt="Viocode card room with agent chat, inline review comments, and a pending push approval"
+            />
+          </figure>
+        </section>
+
+        <section class="section wrap" id="quick-start">
+          <h2>Quick start</h2>
+          <p class="sub">Requires Node.js 22 or newer. Local development uses SQLite and signs in the local owner automatically.</p>
+          <div class="quick">
+            <strong>Local</strong>
+            <pre><code>git clone https://github.com/elicondigital/viocode.git
+cd viocode
+npm install
+npm run dev</code></pre>
+            <p class="sub" style="margin-top:16px">Web UI: http://localhost:5173. API: http://localhost:8787.</p>
+            <strong>Docker Compose</strong>
+            <pre><code>git clone https://github.com/elicondigital/viocode.git
+cd viocode
+make up</code></pre>
+            <p class="sub" style="margin-top:16px">
+              Docker starts Postgres, Qdrant, and Viocode on port 8787 with login required.
+              Full steps are in the <a href="/docs/quick-start/">quick start</a> and
+              <a href="/docs/self-hosting/">self-hosting</a> guides.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="wrap footer-inner">
+          <div>
+            MIT licensed. Project by <a href="https://elicon.io">Elicon</a>.
+            Source on <a href="https://github.com/elicondigital/viocode">GitHub</a>.
+          </div>
+          <div class="hosted">
+            Hosted version: <a href="https://viocode.dev">viocode.dev</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      const button = document.querySelector(".menu-btn");
+      const nav = document.querySelector("#site-nav");
+      button?.addEventListener("click", () => {
+        const open = nav?.classList.toggle("open");
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>

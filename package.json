@@ -1,0 +1,23 @@
+{
+  "name": "viocode-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project website and documentation for Viocode.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:links": "node scripts/check-links.mjs",
+    "check:copy": "node scripts/check-copy.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/ibm-plex-sans": "^5.2.8",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  }
+}

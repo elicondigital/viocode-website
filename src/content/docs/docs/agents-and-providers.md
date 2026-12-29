@@ -1,0 +1,56 @@
+---
+title: Agents and providers
+description: Agent profiles, CLI and API adapters, detection, and stored secrets.
+---
+
+## Providers
+
+| Id | Kind | How it runs |
+| --- | --- | --- |
+| `mock` | local | In-process adapter. Always available. Writes a small file when a worktree cwd is set. |
+| `cli-claude` | cli | Spawns `claude` with `["-p", prompt]` |
+| `cli-codex` | cli | Spawns `codex` with `["exec", prompt]` |
+| `cli-opencode` | cli | Spawns `opencode` with `["run", prompt]` |
+| `api-claude` | api | Anthropic Messages API streaming. Default model `claude-sonnet-4-5`. |
+| `api-openai` | api | OpenAI Chat Completions streaming, with Responses as a fallback. Default model `gpt-4.1`. |
+| `api-codex` | api | Same OpenAI-compatible path as `api-openai`. |
+
+CLI adapters use `spawn` with an argument array. They do not pass the prompt through a shell string. Per-agent env vars are merged into that subprocess environment only.
+
+When a local CLI agent is invoked and a matching runner is online, the control plane dispatches `runner:execute`. When no runner is connected, local development keeps the in-process fallback. Hosted mode never uses that fallback. CLI jobs run only on a runner connected by the same signed-in user.
+
+If a CLI binary is missing, the run fails with a message that names the command. If an API key is missing, the run fails and asks you to add one in Settings.
+
+## Settings secrets
+
+Stored provider kinds are `cli-claude`, `cli-codex`, `cli-opencode`, `api-anthropic`, `api-openai`, and `api-openrouter`. Agent profiles use `api-claude`, which reads the `api-anthropic` secret. `api-openai` and `api-codex` try the OpenAI secret, then the OpenRouter secret.
+
+`GET /api/providers` returns masked previews only. `GET /api/providers/detect` reports whether `claude`, `codex`, and `opencode` are on the control plane `PATH` or on a connected runner.
+
+## Agent profiles
+
+Create profiles in Agents or with `POST /api/agent-profiles`.
+
+| Field | Rules |
+| --- | --- |
+| `name` | 1 to 120 characters |
+| `handle` | Starts with a letter, then letters, digits, `_`, or `-`. Stored lowercase without `@`. |
+| `provider` | One of the agent provider ids |
+| `model` | Optional, up to 120 characters |
+| `instructions` | Up to 20,000 characters |
+
+Handles are unique in an organization.
+
+### Env vars
+
+`PUT /api/agent-profiles/:id/env` stores `{ key, value }`. Keys must be identifiers. Values are encrypted. The API returns a masked preview.
+
+If the executing profile has `GITHUB_TOKEN` or `BITBUCKET_TOKEN`, that token is preferred for push and pull request.
+
+### Avatars
+
+Upload a png, jpeg, webp, or gif up to 5 MiB, or set an `http(s)` URL. Avatars are served from `/api/agent-profiles/:id/avatar`.
+
+## Seeded agents
+
+A new local workspace seeds Mock `@mock`, Claude `@claude`, Codex `@codex`, and OpenCode `@opencode`.
