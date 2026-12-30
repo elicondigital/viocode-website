@@ -46,4 +46,4 @@ Card Details edits title, status, spec, and plan.
 
 Creating a card creates a room of kind `card`. Open the card to chat, review the diff, and edit details. Deleting a card room from the card header removes that room.
 
-Agents can create or update cards with directives. See [Agent directives](/docs/directives/).
+Agents can create or update cards with directives, and they mark finished card work with `[[CARD:READY]]`. See [Agent directives](/docs/directives/).

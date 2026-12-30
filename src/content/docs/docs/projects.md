@@ -7,11 +7,17 @@ A project is the board container. The UI often says board: **New board**, **Boar
 
 ## Create and update
 
-`POST /api/projects` accepts `name` (required), optional `slug`, `description`, `repoRoot`, `gitProvider`, `gitRemote`, and `issueTracker` (`native` or `jira`). The creator is added as project member `owner`.
+`POST /api/projects` accepts `name` (required), optional `slug`, `description`, `repoRoot`, `gitProvider`, `gitRemote`, `issueTracker` (`native` or `jira`), and `groupId`. The creator is added as project member `owner`.
 
 If `repoRoot` is sent, it is stored as the current user's folder for that project. In hosted mode the project `repoRoot` stays empty. The path must pass runner inspection when a runner is connected.
 
-`PATCH /api/projects/:projectId` updates the same fields. Sending `repoRoot` updates the signed-in user's folder. Other members keep their own folders.
+`PATCH /api/projects/:projectId` updates the same fields, including the board name. Any workspace member can rename a board. Sending `repoRoot` updates the signed-in user's folder. Other members keep their own folders.
+
+`DELETE /api/projects/:projectId` is limited to owners and admins. It removes the board's cards, rooms, messages, workflow, integrations, agent roles, approvals, and saved folders, and it cancels running agent runs. Memories from that board are kept with the board link cleared. The repository, worktrees, branches, remotes, and private DMs stay in place.
+
+## Project groups
+
+`GET` and `POST /api/project-groups` list and create organization groups. `PATCH` and `DELETE /api/project-groups/:id` rename or delete a group. A project belongs to at most one group. Deleting a group keeps its projects and clears `groupId`.
 
 ## Attach a folder
 

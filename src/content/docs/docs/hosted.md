@@ -1,11 +1,11 @@
 ---
 title: Hosted deployment
-description: Opt-in hosted mode, docker-compose.prod.yml, reverse proxies, backups, and runner-only execution.
+description: Opt-in hosted mode, docker-compose.prod.yml, reverse proxies, backups, and runner execution for CLI jobs.
 ---
 
 Hosted mode is opt-in. `npm run dev` and `make up` keep the local and self-hosted behavior. Set `VIOCODE_HOSTED=1` to enable hosted mode. The production Compose file already does this.
 
-The public app is planned at `https://app.viocode.dev`. The marketing site at `https://viocode.dev` can link to it. Self-hosting remains the default for the open-source repository.
+The public app is live at [https://app.viocode.dev](https://app.viocode.dev). The marketing site at `https://viocode.dev` can link to it. Self-hosting remains the default for the open-source repository. The rest of this page is for running a hosted instance yourself.
 
 ## What hosted mode changes
 
@@ -17,7 +17,9 @@ The public app is planned at `https://app.viocode.dev`. The marketing site at `h
 - Outbound integration URLs must be https and must not resolve to private or local addresses.
 - Session cookies are `Secure` behind HTTPS. The app trusts `X-Forwarded-*` from the reverse proxy.
 - Public sign-up stays open unless `VIOCODE_ALLOW_SIGNUP=0`.
-- Hosted push and pull request creation from the control plane is blocked. Worktrees live on the user runner.
+- The control plane does not run git on the server. After a person approves, the approving user's connected runner commits leftover worktree changes and pushes the card branch. The control plane then opens or updates the pull request.
+- Guardrails come from the control plane policy loaded at server start, by default `guardrails.example.yaml` in the Viocode install. Hosted mode does not read `guardrails.yaml` from the user's repository.
+- API agents, when an admin stores a provider key, still run on the control plane.
 
 Stable entry points:
 
@@ -57,7 +59,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up --build 
 - `deploy/nginx.example.conf`
 - `deploy/Caddyfile.external.example`
 
-The proxy must forward WebSocket upgrades for `/ws` and `/ws/runner`, and it must send `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`.
+The proxy must forward WebSocket upgrades for `/ws` and `/ws/runner`, and it must send `Host`, `X-Forwarded-For`, and `X-Forwarded-Proto`. Keep proxy idle timeouts above the 25 second room-socket keepalive. The example nginx config already allows long-lived sockets.
 
 If port 8787 is already taken, set `VIOCODE_PUBLISH_PORT` in `.env.production` and update the proxy target.
 
@@ -120,7 +122,7 @@ After sign-in, Personal settings shows an install command like:
 curl -fsSL https://app.viocode.dev/runner/install.sh | sh -s -- --server https://app.viocode.dev --token <token> --allow ~/Projects
 ```
 
-The runner uses `wss://` when the server URL is `https://`. See [Local runner](/docs/local-runner/).
+The runner uses `wss://` when the server URL is `https://`. After install, the permission maximum defaults to `full`. View or change it with `~/.local/bin/viocode-runner permissions`. If this machine still has a runner that cannot update itself, rerun the install command once. See [Local runner](/docs/local-runner/).
 
 ## Rate limits and headers
 

@@ -8,14 +8,16 @@ description: Agent profiles, CLI and API adapters, detection, and stored secrets
 | Id | Kind | How it runs |
 | --- | --- | --- |
 | `mock` | local | In-process adapter. Always available. Writes a small file when a worktree cwd is set. |
-| `cli-claude` | cli | Spawns `claude` with `["-p", prompt]` |
-| `cli-codex` | cli | Spawns `codex` with `["exec", prompt]` |
-| `cli-opencode` | cli | Spawns `opencode` with `["run", prompt]` |
+| `cli-claude` | cli | Spawns `claude` with `-p` plus per-job permission flags. When the CLI supports it, Viocode also passes `--output-format stream-json --verbose`. Chat uses `dontAsk` and a read-only command allowlist. Default card work uses auto mode when available. |
+| `cli-codex` | cli | Spawns `codex` with approval never when supported, then `exec --sandbox ...`. Chat uses `read-only`. Default card work uses `danger-full-access`. |
+| `cli-opencode` | cli | Spawns `opencode run` and sets job-scoped `OPENCODE_PERMISSION`. Default card work uses `--auto`. |
 | `api-claude` | api | Anthropic Messages API streaming. Default model `claude-sonnet-4-5`. |
 | `api-openai` | api | OpenAI Chat Completions streaming, with Responses as a fallback. Default model `gpt-4.1`. |
 | `api-codex` | api | Same OpenAI-compatible path as `api-openai`. |
 
-CLI adapters use `spawn` with an argument array. They do not pass the prompt through a shell string. Per-agent env vars are merged into that subprocess environment only.
+CLI adapters use `spawn` with an argument array. They do not pass the prompt through a shell string. Per-agent env vars are merged into that subprocess environment only after Viocode drops escalating keys such as `PATH`, `NODE_OPTIONS`, and CLI config variables.
+
+The local runner permission maximum defaults to `full`. Chat in a DM or channel is capped at `read`. Card jobs use the local maximum. The stricter `workspace` level stays available locally. The server cannot raise a job above that maximum. Agent jobs disable `git push` on `origin` for that process. See [Local runner](/docs/local-runner/).
 
 When a local CLI agent is invoked and a matching runner is online, the control plane dispatches `runner:execute`. When no runner is connected, local development keeps the in-process fallback. Hosted mode never uses that fallback. CLI jobs run only on a runner connected by the same signed-in user.
 

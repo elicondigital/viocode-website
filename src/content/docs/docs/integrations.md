@@ -19,7 +19,7 @@ Token preference for push and pull request:
 
 Default base branch is the integration value, or `main`.
 
-After approval, Viocode pushes `viocode/card-<id>` and opens or updates the pull request. **Sync PR Comments & Status** imports remote comments that have an external id and skips duplicates.
+After approval, Viocode pushes `viocode/card-<id>` and opens or updates the pull request. Hosted mode uses the approving user's runner for that push. The push uses a host-scoped git credential helper. The token is not written into the remote URL. **Sync PR Comments & Status** imports remote comments that have an external id and skips duplicates.
 
 ## Jira
 
