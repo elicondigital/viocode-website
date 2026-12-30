@@ -54,11 +54,15 @@ Memory writes, card actions, and handoffs stay off in DMs.
 
 ## Guardrails
 
-`guardrails.yaml` in the target repository describes allowed paths, denied paths, budgets, recorded checks, and actions that wait for a person. Push and opening a pull request are held in the example policy.
+The control plane loads one policy at process start. It reads `guardrails.yaml` from the server `repoRoot`, then falls back to `guardrails.example.yaml`. That root is `VIOCODE_REPO_ROOT` when set, otherwise the Viocode install found by walking parents for `guardrails.example.yaml`.
+
+Hosted mode uses that server policy. It does not read `guardrails.yaml` from the user's repository. Self-hosted mode uses the same server policy. Attaching a project folder does not reload policy from that folder.
+
+The example policy describes allowed paths, denied paths, budgets, recorded checks, and actions that wait for a person. Push and opening a pull request are held in that example. Path and budget checks run after the agent finishes. A deny or budget breach marks the run failed. Writes stay in the worktree.
 
 ## Review-first diffs
 
-The card room shows the worktree diff next to chat. A person can comment on a line, then approve or reject a pending push and pull request.
+The card room shows the worktree diff next to chat. A person can comment on a line. After the agent emits `[[CARD:READY]]`, the Review panel shows **Approve Push & Open PR** and **Reject**. If the run finishes without that signal, **Push manually** remains available. While a run is queued or running, approval and push wait.
 
 ## Local subscriptions
 

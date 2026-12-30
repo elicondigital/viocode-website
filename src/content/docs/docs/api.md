@@ -45,7 +45,7 @@ Organization mutations for members, providers, settings, agents, env vars, and m
 | PUT | `/api/providers` | Owner or admin |
 | GET | `/api/providers/detect` | CLI availability |
 | GET | `/api/agents` | Adapter descriptors |
-| GET | `/api/runners` | Connected runners. Hosted mode lists the signed-in user's runners. Includes `allowedFolders`, `protocolVersion`, and `needsUpgrade`. |
+| GET | `/api/runners` | Connected runners. Hosted mode lists the signed-in user's runners. Includes `allowedFolders`, `protocolVersion`, `needsUpgrade`, `permissionLevel`, `version`, `autoUpdate`, and `canSelfUpdate`. |
 | GET | `/api/runners/folders` | Allowed folders and discovered repos from a connected runner |
 | POST | `/api/runners/inspect-path` | `{ path }`. Validate a folder on the connected runner. |
 
@@ -73,12 +73,15 @@ Organization mutations for members, providers, settings, agents, env vars, and m
 
 | Method | Path | Notes |
 | --- | --- | --- |
-| GET, POST | `/api/projects` | List or create. `repoRoot` is stored as the caller's folder. |
-| GET, PATCH | `/api/projects/:id` | Read or update. `repoRoot` updates the caller's folder. |
+| GET, POST | `/api/project-groups` | List or create organization groups. `{ name }` |
+| PATCH, DELETE | `/api/project-groups/:id` | Rename or delete a group. Delete keeps the projects and ungroups them. |
+| GET, POST | `/api/projects` | List or create. `repoRoot` is stored as the caller's folder. Optional `groupId`. |
+| GET, PATCH | `/api/projects/:id` | Read or update, including the board name. `repoRoot` updates the caller's folder. |
+| DELETE | `/api/projects/:id` | Owner or admin. Deletes the board. Does not touch the repository or private DMs. |
 | POST | `/api/projects/:id/attach-repo` | `{ repoPath }`. Saves the caller's folder. |
 | GET | `/api/projects/:id/agent-roles` | Roster |
 | PUT, DELETE | `/api/projects/:id/agent-roles/:agentId` | Set or clear role. Any workspace member. |
-| GET | `/api/projects/:id/board` | Board payload |
+| GET | `/api/projects/:id/board` | Full board when `limit` is omitted. `limit`, `offset`, `status`, `q`, and `limits` page each column, keep true totals, and search every card |
 | GET, PUT | `/api/projects/:id/workflow` | 1 to 20 columns. Any workspace member. |
 | GET | `/api/projects/:id/issues` | Native issue list |
 | POST | `/api/projects/:id/sync` | Jira or native sync |
@@ -88,7 +91,7 @@ Organization mutations for members, providers, settings, agents, env vars, and m
 | GET, PATCH | `/api/cards/:id` | Read or update |
 | POST | `/api/cards/:id/jira-comment` | `{ body }` |
 | GET | `/api/cards/:id/approval` | Pending or latest approval |
-| POST | `/api/cards/:id/approval/approve` | Optional `{ detail }` |
+| POST | `/api/cards/:id/approval/approve` | Optional `{ detail, manual }` |
 | POST | `/api/cards/:id/approval/reject` | Optional `{ detail }` |
 | POST | `/api/cards/:id/sync-pr` | Import pull request comments and status |
 | GET | `/api/cards/:id/review` | Review model |
@@ -110,7 +113,8 @@ Organization mutations for members, providers, settings, agents, env vars, and m
 | POST | `/api/messages/:id/reactions` | `{ emoji }` toggle |
 | POST, DELETE | `/api/messages/:id/save` | Save or unsave |
 | GET | `/api/saved-messages` | Saved messages for the user and organization |
-| GET | `/api/agent-runs/active` | Runs in `running` status |
+| GET | `/api/agent-runs/active` | Runs in `running` or `queued` status |
+| GET | `/api/rooms/:id/agent-runs` | Running or queued agent runs in one room. DM privacy matches the room. |
 | POST | `/api/uploads` | Multipart `roomId` and `file` |
 | GET | `/api/uploads/:id` | Authenticated download with Range |
 
@@ -123,5 +127,6 @@ DM message, thread, reaction, save, upload, and active-run routes hide rooms the
 | GET | `/runner/install.sh` | none |
 | GET | `/runner/uninstall.sh` | none |
 | GET | `/runner/bundle.tgz` | none |
+| GET | `/runner/manifest.json` | none |
 
 WebSocket endpoints are documented in [WebSocket protocol](/docs/websocket/).

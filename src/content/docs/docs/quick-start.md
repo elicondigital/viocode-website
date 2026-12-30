@@ -5,6 +5,8 @@ description: Run Viocode locally with npm, or with Docker Compose.
 
 Requires Node.js 22 or newer.
 
+To use the hosted app instead of running Viocode yourself, open [https://app.viocode.dev](https://app.viocode.dev), sign up, and install a runner from Personal settings.
+
 ## Local development
 
 ```bash
@@ -91,7 +93,7 @@ npm start
 
 `npm start` serves the API and the built UI on port 8787.
 
-For a public hosted instance, see [Hosted deployment](/docs/hosted/). That path uses `VIOCODE_HOSTED=1` and `docker-compose.prod.yml`.
+The public hosted app is live at [https://app.viocode.dev](https://app.viocode.dev). To run your own hosted instance, see [Hosted deployment](/docs/hosted/). That path uses `VIOCODE_HOSTED=1` and `docker-compose.prod.yml`.
 
 ## Checks
 

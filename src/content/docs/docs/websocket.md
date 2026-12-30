@@ -21,6 +21,9 @@ Server to client payloads include:
 | `agent` | Streaming agent status or tokens |
 | `card` | Card created or updated |
 | `reaction` | Reaction counts changed |
+| `ping` | Keepalive about every 25 seconds |
+
+The server also sends WebSocket ping frames and drops sockets that stop answering. The browser reconnects with backoff and reloads messages after a reconnect.
 
 Client to server frames are ignored. Post messages over HTTP.
 
@@ -34,15 +37,16 @@ Connect to `GET /ws/runner`. Auth is a Bearer header or `?token=`. The session k
 
 | Type | Fields |
 | --- | --- |
-| `runner:hello` | `runnerId`, `name`, `hostname`, `clis`, `repos`, optional `protocolVersion`, optional `allowedFolders` |
+| `runner:hello` | `runnerId`, `name`, `hostname`, `clis`, `repos`, optional `protocolVersion`, optional `allowedFolders`, optional `permissionLevel`, `version`, and `autoUpdate` |
 | `runner:heartbeat` | `runnerId` |
 | `runner:inspect-result` | `requestId`, `ok`, optional allowlist, repos, inspection, or `message` |
 | `runner:chunk` | `jobId`, `stream` (`stdout` or `stderr`), `text` |
 | `runner:complete` | `jobId`, `status`, `output`, `changedFiles`, `unifiedDiff`, `worktreePath`, optional `guardrails` |
 | `runner:error` | `jobId`, `message` |
 | `runner:diff-result` | `requestId`, `ok`, optional diff fields or `message` |
+| `runner:push-result` | `requestId`, `ok`, optional branch, head SHA, commit flag, remote URL, or a redacted error |
 
-Current runners send `protocolVersion` 2. A missing version is treated as 1.
+Current runners send `protocolVersion` 5. A missing version is treated as 1. Protocol 4 or newer can push. Protocol 5 or newer can self-update.
 
 ### Server to runner
 
@@ -53,9 +57,10 @@ Current runners send `protocolVersion` 2. A missing version is treated as 1.
 | `runner:execute` | Start a job with prompt, instructions, memories, env, repo, and card worktree |
 | `runner:diff` | Fetch a fresh worktree diff. Server waits 10 seconds. |
 | `runner:inspect` | Validate a folder or list allowed folders and discovered repos |
+| `runner:push` | After a person approves, commit leftover worktree changes and push the card branch |
 
 Job commands are `claude`, `codex`, `opencode`, and `mock`. Detected CLI commands also include `git`.
 
-On execute, a protocol version 2 runner creates or reuses `.viocode/worktrees/<card id>` on branch `viocode/card-<id>` when a folder is configured and allowed. With no folder and no card, the job uses a scratch directory. Card work with no folder fails.
+On execute, a protocol version 2 or newer runner creates or reuses `.viocode/worktrees/<card id>` on branch `viocode/card-<id>` when a folder is configured and allowed. With no folder and no card, the job uses a scratch directory. Card work with no folder fails. The execute frame can include `requestedPermission`. Chat jobs are capped at `read`.
 
 The server drops runner sessions whose last heartbeat is older than 45 seconds.

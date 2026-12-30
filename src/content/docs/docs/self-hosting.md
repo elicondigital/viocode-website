@@ -38,7 +38,7 @@ Set `VIOCODE_SECRET_KEY` before storing provider API keys, project Git tokens, J
 
 ## Git checkout
 
-Each user sets their own folder per project in Board settings or on the board. `VIOCODE_REPO_ROOT` is the fallback checkout used when a project has no `repoRoot`. If that variable is empty, the server walks parent directories looking for `guardrails.example.yaml`.
+Each user sets their own folder per project in Board settings or on the board. `VIOCODE_REPO_ROOT` is the fallback checkout used when a project has no `repoRoot`. If that variable is empty, the server walks parent directories looking for `guardrails.example.yaml`. The control plane also loads its guardrail policy from that same root at startup. See [Diffs and guardrails](/docs/diffs-and-guardrails/).
 
 The published Docker image includes Git. Worktree materialization is off in both Compose files. Use a local runner for agent edits.
 
@@ -51,6 +51,7 @@ These paths are unauthenticated:
 - `GET /runner/install.sh`
 - `GET /runner/uninstall.sh`
 - `GET /runner/bundle.tgz`
+- `GET /runner/manifest.json`
 
 They contain no secrets. The install command still needs a runner token when auth is required.
 

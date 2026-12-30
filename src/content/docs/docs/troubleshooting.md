@@ -25,7 +25,7 @@ Install Claude Code, Codex, or OpenCode on the machine that runs the agent. If y
 
 ## The runner is outdated or still pins one repository
 
-Older installs used `--repo`. Rerun the install command from Personal settings so the runner writes an allowlist and `~/.local/bin/viocode-runner`. Until that reinstall, Viocode uses that runner only when the configured folder matches the repository it still reports.
+Older installs used `--repo`. Rerun the install command from Personal settings so the runner writes an allowlist and `~/.local/bin/viocode-runner`. Until that reinstall, Viocode uses that runner only when the configured folder matches the repository it still reports. A runner older than protocol 5 cannot update itself. Personal settings and the room ask you to rerun the install command once.
 
 ## A card says it needs a folder on your computer
 
@@ -53,7 +53,7 @@ Hosted CLI agents run only on a runner connected by the same signed-in user. Sta
 
 ## Hosted approve cannot push
 
-Hosted mode does not push from the control plane. Keep a runner connected on the machine that holds the worktree.
+Hosted mode does not push from the control plane. Keep the approving user's runner connected on the machine that holds the worktree. The runner must be protocol 4 or newer, and its permission maximum cannot be `read`.
 
 ## Hosted mode refuses to start
 
@@ -73,6 +73,8 @@ Viocode falls back to a preview when there is no worktree diff, no runner diff, 
 - A Git provider and token must be configured on the board, agent, or environment.
 - The token needs permission to push the branch and open a pull request.
 - Guardrails must currently require approval for push or open pull request, otherwise approve returns `approval_required`.
+- The agent must mark the work ready with `[[CARD:READY]]`, or you can use **Push manually**.
+- Approval and push wait while a run on the card is queued or running.
 
 ## Secrets warning in Organization settings
 

@@ -11,7 +11,7 @@ description: Channels, private DMs, card rooms, threads, reactions, saved messag
 | Direct message | Direct Messages picker. One agent or one teammate. | No |
 | Card room | Creating a card | Yes |
 
-The Rooms list can filter All, Channels, Card rooms, and Direct messages. The sidebar shows the 6 most recent card rooms. Direct messages stay in the sidebar when you switch projects, and they work when no project exists.
+The Rooms list can filter All, Channels, Card rooms, and Direct messages. Card rooms sort by latest message, agent run, or card change. The sidebar shows the 6 most recently active card rooms, and it keeps the open card room visible. Direct messages stay in the sidebar when you switch projects, and they work when no project exists.
 
 Channel rooms can set a working directory, be deleted, or be promoted with **Turn into card**. Promotion keeps the timeline. Promoting a room that is already a card returns `409`. Direct messages cannot be turned into cards. A DM title cannot be renamed. The UI shows the other participant's name and avatar.
 
@@ -55,7 +55,7 @@ Post with `POST /api/rooms/:roomId/messages`. A message needs a body, attachment
 
 Enter sends. Shift+Enter inserts a newline. Markdown is rendered with GitHub-style formatting, sanitized HTML, and highlighted code.
 
-Live updates arrive on `GET /ws?roomId=`. Posting stays on HTTP.
+Live updates arrive on `GET /ws?roomId=`. Posting stays on HTTP. The browser reconnects that socket after idle drops, shows Reconnecting while it recovers, and reloads messages and current agent runs after a reconnect. The room shows each running or queued agent. The same agent does not run twice in parallel in one room. A follow-up mention is stored as `queued` and starts after the current run.
 
 ## Threads
 
@@ -99,6 +99,8 @@ Resolution order:
 | `@opencode`, `@cli-opencode` | `cli-opencode` |
 
 The composer **@mention** button inserts `@`. There is no agent autocomplete list. Agent DMs hide the mention button.
+
+Below 1100 pixels the room uses the same drawer navigation as the rest of the app. The card room keeps chat and review usable on a phone.
 
 If a mentioned CLI is missing, the room gets a failure message. Viocode does not substitute the mock agent.
 

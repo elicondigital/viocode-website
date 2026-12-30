@@ -55,3 +55,14 @@ Rules:
 - Chat shows a clickable badge such as `Created card: Title` or `Updated card spec`
 
 History neutralization prevents older directives from being applied again.
+
+## Ready signal
+
+When card work is finished, the agent emits:
+
+```text
+[[CARD:READY]]
+[[/CARD]]
+```
+
+Viocode strips that signal from chat. After a successful run with a review diff, and only when the server policy holds push or open pull request, the card is marked ready. The Review panel then shows **Approve Push & Open PR**. If the run finishes without that signal, **Push manually** remains available. Moving the card to a Review column is not treated as ready.

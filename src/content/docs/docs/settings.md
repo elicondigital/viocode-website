@@ -12,7 +12,7 @@ Every signed-in user can open Personal settings. The page covers:
 - Profile display name and handle
 - Creating or joining an organization
 - The browser control plane URL, except in hosted mode
-- The user's own runners, CLI detection, and the install, allow-folder, and uninstall commands
+- The user's own runners, runner version, permission maximum, CLI detection, and the install, allow-folder, and uninstall commands
 
 The sidebar runner card opens the runner section. Members who save the control plane URL keep it in the browser. Admins also store that URL in organization settings.
 
@@ -49,15 +49,17 @@ Migration `009_org_admins` keeps existing data. If an organization has no owner 
 
 Open a board and choose **Board settings**. The page is labeled with that board's name. It covers:
 
+- The board name
 - The current user's folder on this computer
 - Workflow
 - GitHub or Bitbucket
 - Jira
 - Agent roles
+- Delete board, for owners and admins
 
 The board **Workflow** button still opens the same editor.
 
-Any member of the workspace can change shared board settings: workflow, Git, Jira, and agent roles. Every member can set their own folder. Folder attach stays per user.
+Any member of the workspace can change shared board settings: name, workflow, Git, Jira, and agent roles. Every member can set their own folder. Folder attach stays per user. Owners and admins can delete the board.
 
 ## Who can change what
 
@@ -66,5 +68,6 @@ Any member of the workspace can change shared board settings: workflow, Git, Jir
 | Profile, own runner, own folders | Any signed-in user |
 | Create or join an organization | Any signed-in user |
 | Organization members, invites, providers, embeddings, agents, memories | Owner or admin |
-| Board workflow, Git, Jira, agent roles | Any workspace member |
+| Board name, workflow, Git, Jira, agent roles | Any workspace member |
+| Delete a board | Owner or admin |
 | Board or room folder | The signed-in user, for their own path |

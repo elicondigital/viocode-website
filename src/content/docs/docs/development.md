@@ -47,7 +47,7 @@ The API must already be running. This is separate from the startup seed.
 
 Open issues and pull requests on [github.com/elicondigital/viocode](https://github.com/elicondigital/viocode). Keep changes covered by tests when you touch server, runner, or guardrail behavior.
 
-This website lives in [github.com/elicondigital/viocode-website](https://github.com/elicondigital/viocode-website). Documentation should describe behavior that exists in the Viocode source.
+The public website is moving to [https://viocode.dev](https://viocode.dev). The documentation Markdown stays in [github.com/elicondigital/viocode-website](https://github.com/elicondigital/viocode-website) for now, under `src/content/docs/docs/`. Documentation should describe behavior that exists in the Viocode source.
 
 ## License
 

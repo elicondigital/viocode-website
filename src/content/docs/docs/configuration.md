@@ -12,7 +12,7 @@ Copy `.env.example` if you want to override defaults. For a public instance, cop
 | `VIOCODE_HOST` | `127.0.0.1` | Bind address. Docker sets `0.0.0.0`. |
 | `VIOCODE_PORT` | `8787` | HTTP and WebSocket port. Invalid values fall back to 8787. |
 | `VIOCODE_DATA_DIR` | `./data` | SQLite file, uploads, and avatars. |
-| `VIOCODE_REPO_ROOT` | empty | Fallback git checkout. Empty walks parents for `guardrails.example.yaml`. Hosted mode does not read server paths. |
+| `VIOCODE_REPO_ROOT` | empty | Fallback git checkout, and the root used to load the server guardrail policy at startup. Empty walks parents for `guardrails.example.yaml`. Hosted mode does not read user-supplied server paths. |
 | `VIOCODE_MATERIALIZE_WORKTREES` | on | Set to `0` to skip `git worktree add` on in-process agent runs. Hosted mode forces this off. |
 | `DATABASE_URL` | empty | Postgres URL. Empty keeps SQLite. |
 | `QDRANT_URL` | empty | Qdrant URL. Empty uses in-database cosine search. |

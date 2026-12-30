@@ -1,6 +1,6 @@
 ---
 title: Local runner
-description: Install, allow folders, connect, and uninstall viocode-runner, including the permanent curl install and offline uninstall.
+description: Install, allow folders, permissions, updates, connect, and uninstall viocode-runner.
 ---
 
 `viocode-runner` is a Node daemon. It detects `claude`, `codex`, `opencode`, and `git`, opens an outbound WebSocket to `/ws/runner`, creates card worktrees, streams CLI output, and returns `git status` plus `git diff`.
@@ -9,7 +9,7 @@ Node.js 22 or newer is required. The permanent install supports macOS and Linux.
 
 One runner can serve many projects. The install command no longer pins a repository. Each user stores their own local folder for a project, and room folders follow the same per-user model.
 
-In hosted mode, CLI jobs run only on a runner connected by the same signed-in user. Outside hosted mode, runner listing, inspection, detection, and job dispatch use any runner in the organization.
+In hosted mode, CLI jobs and approved pushes run only on a runner connected by the same signed-in user. Outside hosted mode, runner listing, inspection, detection, and job dispatch use any runner in the organization.
 
 ## Permanent install
 
@@ -29,7 +29,7 @@ Flags:
 | `--name` | Optional runner label |
 | `--repo` | Legacy alias. Adds that folder to the allowlist. It no longer pins the runner to one repository. |
 
-`--allow` defaults to `~/Projects` when no folder is given. The installer records that default even if `~/Projects` does not exist yet, and it does not create the folder. An explicit `--allow` path that is missing fails the install.
+`--allow` defaults to `~/Projects` when no folder is given. The installer records that default even if `~/Projects` does not exist yet, and it does not create the folder. An explicit `--allow` path that is missing fails the install. The default permission maximum is `full`.
 
 The installer:
 
@@ -46,7 +46,7 @@ The installer:
 | macOS | `~/Library/LaunchAgents/io.viocode.runner.plist` | `~/Library/Logs/viocode-runner/runner.log` |
 | Linux | `~/.config/systemd/user/viocode-runner.service` | `~/.local/state/viocode-runner/runner.log` |
 
-The service starts on login and restarts after crashes. A git checkout of Viocode and sudo are not required. Re-running the install command updates the existing install. On macOS the installer waits for launchd to unload the old job and retries bootstrap.
+The service starts on login and restarts after crashes. A git checkout of Viocode and sudo are not required. Re-running the install command updates the existing install. On macOS the installer waits for launchd to unload the old job and retries bootstrap. After this install, the background runner can also update itself.
 
 The installer keeps the `PATH` of the shell that ran it, adds the directory of the Node used at install, the global npm bin directory when available, and then appends fallbacks such as `~/.local/bin`, `~/.opencode/bin`, `~/.bun/bin`, `~/Library/pnpm`, and Homebrew. The runner also appends those fallbacks at startup, so a user's own `PATH` order still wins.
 
@@ -68,9 +68,31 @@ Set each project or room folder in the UI after the runner is online. Board sett
 
 A job with no folder uses a scratch directory under the runner data dir, typically `~/.local/share/viocode-runner/scratch/<job id>`. Card work with no folder fails in the room with `This card needs a folder on your computer. Open Settings and set your local folder for this project.` Set that folder in Board settings.
 
+## Permission maximum
+
+Each runner has a local maximum the server cannot raise: `read`, `workspace`, or `full`. The default is `full`. Chat jobs in a channel or DM stay at `read`. Card jobs use the local maximum.
+
+```bash
+~/.local/bin/viocode-runner permissions
+~/.local/bin/viocode-runner permissions workspace
+```
+
+`full` lets card work edit files and run ordinary project commands, including package managers, tests, and Docker. `workspace` keeps the stricter allowlist. `read` refuses an approved push. Personal settings shows the current maximum.
+
+## Updates
+
+The installed background runner updates itself from the control plane when the published `viocode-runner.mjs` hash differs from the installed file. It checks on connect and about every 30 minutes, waits until no jobs are running, downloads and verifies the bundle, swaps it atomically, and restarts through the existing supervisor. If the new runner fails to start, the previous bundle is restored.
+
+```bash
+~/.local/bin/viocode-runner update
+~/.local/bin/viocode-runner update --disable
+```
+
+`update --enable` turns automatic updates back on. Runners older than protocol 5 cannot self-update. The room, runner card, and Personal settings say so when that runner is used. Copy the install command from Personal settings and rerun it once.
+
 ## Existing users
 
-If you installed an older runner that used `--repo`, rerun the install command from Personal settings. Until that reinstall, Viocode uses that runner only when the configured folder matches the repository it still reports. A mismatched folder fails with `This runner is outdated and still pins a single repository. Copy the install command in Settings and rerun it on your computer.`
+If you installed an older runner that used `--repo`, or a runner from before the permission controls, rerun the install command from Personal settings. Until that reinstall, Viocode uses a `--repo` runner only when the configured folder matches the repository it still reports. A mismatched folder fails with `This runner is outdated and still pins a single repository. Copy the install command in Settings and rerun it on your computer.` A runner older than protocol 4 cannot push after approval.
 
 Migration `007_user_local_paths` copies existing project `repoRoot` and room `workingDir` values onto the project owner.
 
@@ -105,6 +127,6 @@ In `VIOCODE_AUTH_MODE=required`, pass `--token` from Personal settings or `/api/
 
 ## Connection behavior
 
-After connect, the runner sends `runner:hello` with id, name, hostname, detected CLIs, discovered repo paths, `protocolVersion` 2, and `allowedFolders`. It heartbeats every 15 seconds and reloads the allowlist from config. The server pings every 20 seconds and drops sessions older than 45 seconds. Reconnect backoff is `min(30s, 1000 * 2^attempt)`. A rejected token stops reconnecting.
+After connect, the runner sends `runner:hello` with id, name, hostname, detected CLIs, discovered repo paths, `protocolVersion` 5, `allowedFolders`, `permissionLevel`, `version`, and `autoUpdate`. It heartbeats every 15 seconds and reloads the allowlist from config. The server pings every 20 seconds and drops sessions older than 45 seconds. Reconnect backoff is `min(30s, 1000 * 2^attempt)`. A rejected token stops reconnecting.
 
 See [WebSocket protocol](/docs/websocket/).
